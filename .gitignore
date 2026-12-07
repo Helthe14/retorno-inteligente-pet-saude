@@ -8,6 +8,6 @@ coverage/
 !.env.example
 
 # Pastas privadas (não enviar para o GitHub)
-assets/
+/assets/
 manage/
 .aistudio/
