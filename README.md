@@ -1,182 +1,191 @@
-# 🩺 Retorno Inteligente - PET SAÚDE DIGITAL (UFRR)
+# Retorno UBS — Protótipo PET-Saúde Digital | UFRR
 
-> Sistema moderno, responsivo e inteligente desenvolvido para simplificar agendamentos, facilitar retornos de consultas e diminuir o índice de faltas de pacientes através da automação de lembretes, integração direta com calendários digitais (Google Calendar, iCal) e compartilhamento prático via WhatsApp ou QR Code.
+> **IMPORTANTE: ESTE PROJETO É UM PROTÓTIPO ACADÊMICO.**
+>
+> Este é um protótipo de aplicativo web para criar lembretes de retornos de consulta. Trata-se de tecnologia digital que ainda não foi testada e validada, tendo sido elaborada por estudantes de graduação no contexto do PET-Saúde Digital.
 
----
+## 1. Identificação do projeto
 
-## 📋 Sobre o Projeto
+**Nome:** Retorno UBS  
+**Instituição:** Universidade Federal de Roraima (UFRR)  
+**Programa:** Programa de Educação pelo Trabalho para a Saúde — PET-Saúde: Informação e Saúde Digital  
+**Área:** Saúde Digital  
+**Tipo de tecnologia:** Protótipo de aplicativo web (Single Page Application)  
+**Situação:** Protótipo acadêmico em desenvolvimento, ainda não testado e validado em ambiente assistencial.
 
-O **Retorno Inteligente** é uma ferramenta projetada e desenvolvida no âmbito do **PET SAÚDE DIGITAL** da **UFRR (Universidade Federal de Roraima)**. O principal objetivo é promover o cuidado contínuo e a saúde preventiva por meio de uma interface intuitiva, integrando tecnologia de ponta para conectar profissionais de saúde e pacientes da melhor forma.
+**Repositório:** https://github.com/Helthe14/retorno-inteligente-pet-saude  
+**Aplicação:** https://retorno-ubs.ai.studio/
 
-O sistema opera de forma **100% client-side (executado diretamente no navegador)**, o que traz excelentes vantagens:
-1. **Privacidade e Segurança Total**: Nenhum dado pessoal ou clínico dos pacientes é enviado ou armazenado em servidores externos. Todos os agendamentos cadastrados ficam guardados de forma segura no banco de dados local do próprio navegador do profissional (`localStorage`).
-2. **Custo Zero de Servidores (Serverless)**: Os links de consulta gerados para os pacientes contêm todas as informações do agendamento compactadas e codificadas diretamente no endereço URL (`?p=...`). Ao clicar no link ou ler o QR Code, o dispositivo do paciente decodifica as informações instantaneamente sem precisar consultar nenhum banco de dados externo.
+## 2. Apresentação
 
----
+O Retorno UBS é um protótipo de aplicativo web desenvolvido por estudantes de graduação da Universidade Federal de Roraima (UFRR), no contexto do PET-Saúde: Informação e Saúde Digital.
 
-## 🛠️ Funcionalidades Principais
+A proposta surgiu da necessidade de explorar formas simples de organizar e compartilhar lembretes de retornos de consultas, buscando apoiar a continuidade do cuidado nas Unidades Básicas de Saúde (UBS).
 
-- **Painel de Controle do Profissional (Clinician Hub)**: Cadastro fácil de novos retornos, acompanhamento em tempo real e monitoramento de listas ativas e arquivadas.
-- **Configurações Personalizáveis**: Edição rápida do nome da unidade ou clínica, nome do profissional de saúde responsável, local de atendimento padrão e observações padrão para agilizar o fluxo de agendamentos.
-- **Gerador de QR Code Instantâneo**: Criação automatizada de QR Code individual para cada consulta, ideal para ser impresso em cartões físicos de retorno ou exibido na tela para que o paciente escaneie com seu celular.
-- **Integração com WhatsApp**: Compartilhamento facilitado com o envio automático de mensagens pré-formatadas contendo todos os detalhes da consulta e o link de acesso exclusivo do paciente.
-- **Landing Page do Paciente**: Uma página web exclusiva, elegante e adaptada para dispositivos móveis, contendo:
-  - **Adicionar à Agenda do Google**: Integração com o Google Calendar com apenas 1 clique.
-  - **Download de Arquivo iCalendar (.ics)**: Compatível com o Calendário do iPhone (iOS), Outlook e outros aplicativos.
-  - **Link de Localização**: Botão que abre a rota de trajeto diretamente no Google Maps.
-  - **Botão de Confirmação**: Link direto para entrar em contato com o profissional ou confirmar presença por WhatsApp.
-- **Histórico Completo**: Acompanhamento visual dos retornos concluídos, cancelados ou pendentes.
-- **Design Adaptativo com Dark Mode**: Interface fluida, moderna, limpa e com suporte a tema escuro automático ou manual, reduzindo a fadiga visual.
+A aplicação permite gerar lembretes digitais de consulta por meio de QR Code, links codificados, link direto para o Google Agenda e arquivo de calendário no formato `.ics`.
 
----
+Por se tratar de tecnologia experimental em desenvolvimento, o projeto **não deve ser considerado um produto final nem uma solução pronta para implantação ou uso assistencial**.
 
-## 🚀 Como Funciona o Sistema (Tutorial Passo a Passo)
+## 3. Objetivo
 
-### Passo 1: Configurar a Clínica/Profissional
-Antes de cadastrar seus pacientes, defina as informações padrão para que você não precise redigitá-las todas as vezes:
-1. No canto superior direito do painel de administração, clique no botão **Configurações** (ícone de engrenagem).
-2. Insira as informações da sua rotina de atendimento:
-   - **Nome da Clínica/Unidade de Saúde** (ex: *PET SAÚDE DIGITAL - UFRR*)
-   - **Nome do Profissional** (ex: *Dr. Silva*)
-   - **Local de Atendimento** (ex: *Bloco de Medicina, Sala 12 - Campus Paricarana*)
-   - **Instruções Padrão** (ex: *Chegar com 15 minutos de antecedência e trazer exames anteriores.*)
-3. Clique em **Salvar Configurações**. O navegador guardará estes dados automaticamente para as próximas consultas.
+Desenvolver e explorar uma solução digital experimental para criar e compartilhar lembretes de retornos de consulta de maneira acessível, sem depender de servidor de banco de dados próprio no fluxo atual do protótipo.
 
-### Passo 2: Cadastrar uma Consulta de Retorno
-1. Na seção **Novo Retorno**, preencha os dados do paciente:
-   - **Nome do Paciente**
-   - **Título/Especialidade** (ex: *Consulta de Pediatria*, *Reavaliação Geral*)
-   - **Data e Horário** previstos.
-   - **Local e Observações** (já virão sugeridos das suas configurações, mas você pode editá-los para um paciente específico).
-2. Clique em **Criar Retorno**.
+## 4. Funcionalidades implementadas
 
-### Passo 3: Enviar as Informações ao Paciente
-Após a criação, o agendamento aparecerá no topo da lista. Você tem 3 opções eficientes para compartilhá-lo:
-* **Enviar por WhatsApp**: Abre o WhatsApp Web ou aplicativo de celular com uma mensagem profissional pronta (contendo o nome do paciente, data, hora, local e o link exclusivo).
-* **Mostrar QR Code**: Exibe o QR Code exclusivo daquela consulta na tela. Você pode pedir para o paciente apontar a câmera do celular ou clicar em **Imprimir Cartão** para dar um lembrete físico de papel ao paciente.
-* **Copiar Link**: Copia o endereço direto da página do paciente para que você possa colar no e-mail, SMS ou em outro canal de preferência.
+Na versão atual do protótipo, encontram-se implementados os seguintes recursos:
 
-### Passo 4: Experiência do Paciente ao Acessar
-Quando o paciente escaneia o QR Code ou clica no link compartilhado, ele abre a landing page limpa e dedicada à consulta dele, onde poderá:
-1. Confirmar com precisão o dia, horário, nome do profissional e local do retorno.
-2. Tocar em **"Adicionar à Minha Agenda do Google"** ou **"Baixar para Calendário Apple"** para que o celular crie um lembrete e notifique-o no dia do compromisso.
-3. Tocar no botão de **Localização** para traçar a rota até a clínica diretamente no Google Maps.
-4. Entrar em contato via WhatsApp para confirmar a presença ou reagendar em caso de imprevistos.
+- **Cadastro e revisão de lembretes (`Form.tsx`):** preenchimento ativo de primeiro nome do paciente, motivo neutro da consulta (como *Consulta na UBS*, *Retorno na UBS*, *Atendimento na UBS*), data (com validação de calendário e bloqueio de datas passadas), horário, UBS de atendimento e orientações administrativas opcionais, com verificação contra termos clínicos sensíveis e etapa de revisão antes da geração do QR Code.
+- **Configurações da unidade (`Settings.tsx`):** menu suspenso de Unidade de Saúde com lista inicial de UBS de Boa Vista (RR), permitindo selecionar a unidade padrão, cadastrar novas unidades, editar e remover itens, além de configurar estabelecimento opcional, identificação opcional do profissional/equipe, duração do evento e antecedência de dois alertas (padrão inicial: 1 dia antes e 30 minutos antes).
+- **Geração de QR Codes (`QRView.tsx`):** exibição prioritária do **QR Code do Google Agenda** como opção principal, com alternativa de **QR Code do Cartão Digital** logo abaixo, download da imagem PNG, cópia de link e compartilhamento via Web Share API do navegador (com fallback para cópia de link).
+- **Cartão digital do paciente (`PatientView.tsx`):** página de visualização acessada pelo parâmetro `?p=`, exibindo os dados do lembrete, botão principal para **Abrir no Google Agenda**, download de arquivo **`.ics`**, link de localização/rota no Google Maps, cópia de resumo textual e layout preparado para impressão/PDF.
+- **Painel local de lembretes gerados (`HistoryList.tsx`):** listagem dos lembretes armazenados localmente no navegador, com pesquisa por texto, contagem local (total gerado e registros com data hoje ou futura), reabertura do QR Code e exclusão com confirmação na interface.
+- **Tema claro/escuro e identificação institucional (`App.tsx`, `InstitutionalNotice.tsx`):** alternância persistente entre modo claro e escuro, aviso obrigatório de protótipo visível na interface e exibição das logomarcas oficiais da UFRR e do PET-Saúde: Informação e Saúde Digital.
 
-### Passo 5: Gerenciar e Acompanhar os Retornos
-No painel do profissional, você pode gerenciar toda a fila de pacientes:
-- Marque como **"Confirmados"** ou gerencie status para monitorar quem já visualizou e confirmou a presença.
-- Monitore no **Histórico** o total de retornos agendados, confirmados ou cancelados para extrair dados de assiduidade e impacto do PET SAÚDE DIGITAL.
+> **Observação:** Funcionalidades presentes em versões anteriores ou concepções iniciais — como envio direto por WhatsApp, simulação de confirmação de presença pelo paciente ou métricas de comparecimento/adesão — foram removidas por não haver backend nem fluxo real de confirmação. Não há envio automático de mensagens por WhatsApp, SMS ou servidor.
 
----
+## 5. Tecnologias utilizadas
 
-## 💻 Como Executar o Projeto Localmente (Desenvolvimento)
+Dependências diretamente utilizadas pelo código-fonte da aplicação (`src/`):
 
-Se você deseja executar o projeto em sua máquina local para testes ou desenvolvimento:
+| Tecnologia | Versão declarada (`package.json`) | Versão instalada (`package-lock.json`) | Finalidade |
+|---|---|---|---|
+| React | `^19.0.1` | `19.2.6` | Construção da interface |
+| React DOM | `^19.0.1` | `19.2.6` | Renderização no navegador |
+| TypeScript | `~5.8.2` | `5.8.3` | Tipagem estática |
+| Vite | `^6.2.3` | `6.4.5` | Servidor de desenvolvimento e build |
+| `@vitejs/plugin-react` | `^5.0.4` | `5.2.0` | Integração React no Vite |
+| Tailwind CSS / `@tailwindcss/vite` | `^4.1.14` | `4.3.0` | Estilização da interface |
+| `lucide-react` | `^0.546.0` | `0.546.0` | Ícones de interface |
+| `qrcode.react` | `^4.2.0` | `4.2.0` | Geração de QR Codes em `<canvas>` |
+| `@types/node` | `^22.14.0` | `22.19.19` | Tipagens Node para `vite.config.ts` e `tsc` |
+
+As bibliotecas de execução no navegador permanecem em `dependencies` (`react`, `react-dom`, `lucide-react`, `qrcode.react`), enquanto ferramentas de desenvolvimento, tipagem e compilação permanecem em `devDependencies` (`vite`, `@vitejs/plugin-react`, `tailwindcss`, `@tailwindcss/vite`, `typescript`, `@types/node`).
+
+## 6. Funcionamento técnico
+
+A aplicação funciona inteiramente no navegador do usuário (client-side), sem banco de dados centralizado e sem API própria de backend.
+
+### 6.1. Integração com calendários
+
+- **Google Agenda:** utiliza geração de URL pública (`https://calendar.google.com/calendar/render?action=TEMPLATE`), não havendo integração via API REST ou OAuth do Google Calendar. Por limitação desse formato de URL, o link não configura múltiplos alertas personalizados diretamente (aplicando o padrão da conta do usuário, normalmente 30 minutos antes); por isso, a interface orienta o paciente sobre como adicionar manualmente o alerta de 1 dia antes.
+- **Arquivo iCalendar (`.ics`):** gerado localmente no navegador segundo a especificação RFC 5545, incluindo dois blocos `BEGIN:VALARM ... END:VALARM` separados (por padrão, `TRIGGER:-PT1440M` e `TRIGGER:-PT30M`). A preservação e o disparo dos avisos dependem do aplicativo de calendário e das permissões de notificação do dispositivo do paciente.
+
+### 6.2. Armazenamento e codificação de dados
+
+- As configurações da unidade (`ri_clinic_settings`), a preferência de tema (`ri_dark_mode`) e o histórico de lembretes gerados (`ri_appointments`) são gravados apenas no `localStorage` do navegador do dispositivo utilizado.
+- Os dados exibidos no Cartão Digital são serializados em JSON e codificados em Base64url no parâmetro de consulta `?p=`. **Codificação Base64url não é criptografia** e qualquer pessoa com acesso ao link ou QR Code consegue ler o conteúdo codificado.
+
+## 7. Privacidade e segurança
+
+Por tratar de contexto de saúde, o protótipo adota práticas de minimização de dados e sanitização na entrada/decodificação:
+
+- Solicita apenas o **primeiro nome** do paciente, motivo neutro da consulta e orientações administrativas opcionais.
+- Possui filtro local para alertar e bloquear termos clínicos sensíveis comuns no formulário (como códigos CID, prontuário, diagnósticos, patologias ou medicações).
+- Valida datas reais de calendário, horários e caracteres permitidos ao decodificar o parâmetro `?p=`, limpando o parâmetro da barra de endereços via `window.history.replaceState` ao retornar ao painel.
+- Não armazena nem expõe chaves de API, credenciais ou dados de pacientes no repositório.
+- **Importante:** A arquitetura atual baseada em `localStorage` e parâmetros na URL **não constitui garantia de segurança nem conformidade automática com a LGPD**. Em computadores compartilhados, o histórico local permanece acessível a outros usuários do mesmo perfil de navegador. Recomenda-se utilizar apenas dados fictícios durante testes e demonstrações.
+
+## 8. Limitações do protótipo
+
+- Não foi testado nem validado em ambiente real de atendimento nas UBS.
+- Não possui comprovação de efetividade na redução de faltas às consultas.
+- Não realiza envio automático de notificações por WhatsApp, SMS, e-mail ou servidor.
+- Não possui sincronização entre dispositivos nem controle de acesso/autenticação.
+- O link direto do Google Agenda não permite configurar múltiplos alarmes via URL.
+- A compatibilidade real de leitura de QR Codes e importação de `.ics` varia conforme o aparelho, sistema operacional e aplicativo de agenda do paciente.
+
+## 9. Como executar o projeto localmente
 
 ### Pré-requisitos
-- **Node.js** (versão 18 ou superior) instalado no sistema.
-- **NPM** (instalado automaticamente com o Node) ou **Yarn**.
 
-### 1. Clonar o projeto
-Extraia o projeto ZIP baixado ou clone-o usando o Git:
+- Node.js 18 ou superior (recomendado Node.js 20+)
+- npm
+- Git
+
+### 9.1. Clonar e acessar o repositório
+
 ```bash
-git clone <URL_DO_SEU_REPOSITORIO_GITHUB>
-cd retorno-inteligente
+git clone https://github.com/Helthe14/retorno-inteligente-pet-saude.git
+cd retorno-inteligente-pet-saude
 ```
 
-### 2. Instalar as dependências do projeto
+### 9.2. Instalar as dependências
+
 ```bash
 npm install
 ```
 
-### 3. Executar o servidor de desenvolvimento local
+### 9.3. Executar em desenvolvimento
+
 ```bash
 npm run dev
 ```
-O aplicativo iniciará o servidor Vite local. Abra o endereço `http://localhost:3000` ou `http://localhost:5173` no navegador de sua preferência para interagir com o sistema.
 
-### 4. Gerar a build otimizada de produção
+A aplicação ficará disponível em `http://localhost:3000`.
+
+### 9.4. Verificar tipagem e gerar build de produção
+
 ```bash
+npm run lint
 npm run build
 ```
-Os arquivos estáticos compilados e minificados serão salvos na pasta `/dist`, prontos para serem hospedados gratuitamente na web.
+
+Os arquivos estáticos compilados serão gerados na pasta `dist/`.
+
+## 10. Organização do repositório
+
+```text
+retorno-inteligente-pet-saude/
+│
+├── public/
+│   └── assets/
+│       └── aistudio/              # Logomarcas oficiais (UFRR e PET-Saúde)
+├── src/
+│   ├── components/                # Componentes React da interface
+│   │   ├── BrandLogo.tsx
+│   │   ├── Form.tsx
+│   │   ├── HistoryList.tsx
+│   │   ├── InstitutionalNotice.tsx
+│   │   ├── PatientView.tsx
+│   │   ├── QRView.tsx
+│   │   └── Settings.tsx
+│   ├── constants/
+│   │   └── ubs.ts                 # Lista inicial de UBS de Boa Vista (RR)
+│   ├── services/
+│   │   └── calendarService.ts     # Sanitização, Base64url, Google Agenda e .ics
+│   ├── App.tsx
+│   ├── index.css
+│   ├── main.tsx
+│   └── types.ts
+├── .dockerignore
+├── .env.example
+├── .gitignore
+├── Dockerfile                     # Configuração opcional de build multi-stage (Nginx)
+├── index.html
+├── metadata.json
+├── nginx-custom.conf              # Configuração Nginx opcional com cabeçalhos HTTP
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
+```
+
+## 11. Documentação técnica complementar
+
+A documentação técnica em PDF será elaborada a partir das especificações verificadas no código-fonte e disponibilizada após revisão e validação pelos professores responsáveis.
+
+## 12. Identidade institucional
+
+O protótipo apresenta na própria interface (`InstitutionalNotice.tsx` e `PatientView.tsx`) o aviso obrigatório de protótipo e as logomarcas oficiais da **Universidade Federal de Roraima (UFRR)** e do **PET-Saúde — Informação e Saúde Digital**, respeitando suas proporções e cores originais.
+
+## 13. Compartilhamento e validação
+
+O código-fonte, a documentação técnica e o link de acesso ao protótipo serão submetidos aos professores responsáveis para avaliação, validação e eventual encaminhamento ao PET-Saúde Digital nacional.
 
 ---
 
-## 🐙 Como Colocar este Projeto no seu GitHub (Passo a Passo)
+**Universidade Federal de Roraima (UFRR)**  
+**Programa de Educação pelo Trabalho para a Saúde — PET-Saúde: Informação e Saúde Digital**  
 
-Siga os passos detalhados abaixo para enviar o projeto ao seu perfil do GitHub e compartilhá-lo com sua equipe:
-
-### Método 1: Exportando pelo AI Studio (Interface Visual)
-1. No canto superior direito da tela do Google AI Studio, clique no ícone de engrenagem / menu de configurações da aplicação.
-2. Selecione a opção **Export as ZIP** para baixar o projeto completo compilado e pronto para o seu computador.
-3. Extraia o arquivo ZIP em uma pasta de sua escolha no seu computador.
-4. Acesse o seu perfil no [GitHub](https://github.com) e clique no botão **New** (Novo Repositório).
-5. Defina um nome para o repositório (ex: `retorno-inteligente-pet-saude`) e marque como **Público** ou **Privado** de acordo com sua preferência. **Não marque** as caixas de inicialização (README, .gitignore ou License) para mantê-lo vazio. Clique em **Create repository**.
-6. No seu computador, abra o terminal na pasta onde você extraiu o ZIP e execute os comandos de terminal listados no **Método 2**.
-
-### Método 2: Enviando via Linha de Comando (Git CLI)
-Com o Git instalado e configurado em seu computador, abra a pasta do projeto no terminal e execute os seguintes comandos em ordem:
-
-1. **Inicialize o repositório Git local**:
-   ```bash
-   git init
-   ```
-
-2. **Adicione todos os arquivos do projeto para monitoramento**:
-   ```bash
-   git add .
-   ```
-
-3. **Crie o primeiro commit com as alterações**:
-   ```bash
-   git commit -m "feat: inicializando projeto Retorno Inteligente - PET Saúde Digital"
-   ```
-
-4. **Defina a branch principal como main**:
-   ```bash
-   git branch -M main
-   ```
-
-5. **Associe ao seu repositório remoto criado no GitHub**:
-   *(Substitua `<seu-usuario>` e `<nome-do-repositorio>` com os seus dados reais do link gerado pelo GitHub)*
-   ```bash
-   git remote add origin https://github.com/<seu-usuario>/<nome-do-repositorio>.git
-   ```
-
-6. **Envie o código para o GitHub**:
-   ```bash
-   git push -u origin main
-   ```
-
----
-
-## 🚀 Como Hospedar o Projeto Grátis na Web
-
-Como este sistema é 100% estático (Single Page Application - SPA), você pode hospedá-lo de forma **totalmente gratuita** e sem configurações complexas nos seguintes serviços:
-
-### Opção 1: Vercel ou Netlify (Recomendado pela simplicidade)
-1. Crie uma conta gratuita em [vercel.com](https://vercel.com) ou [netlify.com](https://netlify.com) conectando o seu perfil do GitHub.
-2. Clique em **Add New** (Adicionar Novo) > **Project** (Projeto).
-3. Selecione o repositório do seu GitHub onde você acabou de enviar o projeto.
-4. O sistema detectará automaticamente que o projeto é baseado em Vite. Não mude nenhuma configuração.
-5. Clique em **Deploy**. Em menos de 1 minuto, o seu sistema estará publicado com um link profissional (ex: `retorno-inteligente.vercel.app`) para que todos usem em tempo real!
-
-### Opção 2: GitHub Pages
-Você também pode hospedar diretamente pelas configurações do GitHub:
-1. Vá até a aba **Settings** (Configurações) no seu repositório do GitHub.
-2. No menu lateral esquerdo, selecione **Pages**.
-3. Na seção **Build and deployment**, selecione **GitHub Actions** em vez de Deploy from branch.
-4. Escolha ou configure o fluxo para um projeto em **Static HTML** ou **Vite/Node.js**, ou simplesmente use o fluxo de CI/CD para automatizar o deploy a cada atualização da branch `main`.
-
----
-
-## 🎓 Créditos e Licença
-
-Desenvolvido com foco no cuidado humanizado, contínuo e saúde preventiva vinculada ao **PET SAÚDE DIGITAL** da **Universidade Federal de Roraima (UFRR)**.
-
-- **Tecnologias principais**: React 18, TypeScript, Tailwind CSS, Lucide-React, Vite.
-- **Licença**: MIT. Sinta-se livre para utilizar, expandir, estudar e customizar o sistema de acordo com as necessidades da sua instituição de saúde ou de ensino.
-
----
+*Protótipo acadêmico desenvolvido por estudantes de graduação.*
