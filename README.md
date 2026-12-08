@@ -8,7 +8,7 @@
 
 **Nome:** Retorno UBS  
 **Instituição:** Universidade Federal de Roraima (UFRR)  
-**Programa:** Programa de Educação pelo Trabalho para a Saúde — PET-Saúde: Informação e Saúde Digital  
+**Programa:** Programa de Educação pelo Trabalho para a Saúde — PET-Saúde(GT01): Informação e Saúde Digital  
 **Área:** Saúde Digital  
 **Tipo de tecnologia:** Protótipo de aplicativo web (Single Page Application)  
 **Situação:** Protótipo acadêmico em desenvolvimento, ainda não testado e validado em ambiente assistencial.
